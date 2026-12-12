@@ -41,7 +41,9 @@ const Q=[
 ["Segundo a lei das correntes de Kirchhoff, num nó:",["As tensões somam zero","A potência é nula","A corrente que entra é igual à que sai","A resistência é constante"],2,"Conservação da carga."],
 ["Segundo a lei das tensões de Kirchhoff, numa malha fechada:",["As correntes são nulas","A soma algébrica das tensões é zero","As resistências são iguais","A potência é máxima"],1,"Conservação da energia."],
 ["Potência de uma carga resistiva a 220 V que consome 2 A?",["110 W","222 W","880 W","440 W"],3,"P = V·I = 220 × 2 = 440 W"],
-["Potência num resistor de 10 Ω percorrido por 3 A?",["90 W","30 W","13 W","900 W"],0,"P = R·I² = 10 × 9 = 90 W"]];
+["Potência num resistor de 10 Ω percorrido por 3 A?",["90 W","30 W","13 W","900 W"],0,"P = R·I² = 10 × 9 = 90 W"],
+["Qual é a unidade da resistência elétrica?",["Volt","Ampere","Ohm","Watt"],2,"A resistência mede-se em ohms (Ω)."],
+["Que aparelho mede a corrente elétrica?",["Amperímetro","Voltímetro","Ohmímetro","Wattímetro"],0,"O amperímetro liga-se em série."]];
 const app=document.getElementById("app");
 let n,pts,R,t;
 const mistura=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -49,7 +51,7 @@ function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text
 function go(text,fn){const b=el("button",text,"go");b.onclick=fn;return b}
 function inicio(){
   app.innerHTML='<svg viewBox="0 0 300 70" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 35H80l8-15 14 30 14-30 14 30 14-30 14 30 8-15h50v-20m0 40V15m14 10v20m0-10h64"/></svg>';
-  el("h1","Quiz de Circuitos Elétricos");el("p",Q.length+" perguntas");
+  el("h1","Quiz de Circuitos Elétricos");el("p",Q.length+" perguntas · Versão 2");
   go("Começar",()=>{
     n=0;pts=0;
     R=mistura(Q).map(([p,ops,c,e])=>{const o=mistura(ops);return [p,o,o.indexOf(ops[c]),e]});
@@ -81,7 +83,7 @@ function pergunta(){
 function fim(){
   app.innerHTML="";
   el("h1",`Acertou ${pts} de ${Q.length}`);
-  el("p",pts>=8?"Muito bom domínio da matéria.":pts>=5?"Razoável. Reveja o que errou.":"Reveja a matéria e tente de novo.");
+  el("p",pts>=10?"Muito bom domínio da matéria.":pts>=6?"Razoável. Reveja o que errou.":"Reveja a matéria e tente de novo.");
   go("Recomeçar",inicio);
 }
 inicio();
