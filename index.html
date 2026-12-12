@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz de Circuitos Elétricos</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b6e5f">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Quiz de dez perguntas sobre circuitos elétricos: Lei de Ohm, resistências, leis de Kirchhoff e potência. Cada resposta mostra uma explicação e no fim aparece a pontuação.">
 <style>
-:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#14302b;--line:#9db5ae;--acc:#0b6e5f;--on:#fff;--ok:#d5f0d9;--no:#fadbd5}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1d1a;--card:#172a26;--ink:#e3efeb;--line:#3f5a53;--acc:#58c9b4;--on:#08201b;--ok:#1f4a2c;--no:#55261f}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1d1a;--card:#172a26;--ink:#e3efeb;--line:#3f5a53;--acc:#58c9b4;--on:#08201b;--ok:#1f4a2c;--no:#55261f}
+:root{color-scheme:light;--bg:#eef3fb;--card:#fff;--ink:#14213d;--line:#9fb1d1;--acc:#1d4ed8;--on:#fff;--ok:#d5f0d9;--no:#fadbd5}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1224;--card:#16213d;--ink:#e6edfb;--line:#3b4d78;--acc:#fbbf24;--on:#1c1400;--ok:#1f4a2c;--no:#55261f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1224;--card:#16213d;--ink:#e6edfb;--line:#3b4d78;--acc:#fbbf24;--on:#1c1400;--ok:#1f4a2c;--no:#55261f}
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 *{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
@@ -51,7 +51,7 @@ function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text
 function go(text,fn){const b=el("button",text,"go");b.onclick=fn;return b}
 function inicio(){
   app.innerHTML='<svg viewBox="0 0 300 70" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 35H80l8-15 14 30 14-30 14 30 14-30 14 30 8-15h50v-20m0 40V15m14 10v20m0-10h64"/></svg>';
-  el("h1","Quiz de Circuitos Elétricos");el("p",Q.length+" perguntas · Versão 2");
+  el("h1","Quiz de Circuitos Elétricos");el("p",Q.length+" perguntas · Versão 3");
   go("Começar",()=>{
     n=0;pts=0;
     R=mistura(Q).map(([p,ops,c,e])=>{const o=mistura(ops);return [p,o,o.indexOf(ops[c]),e]});
