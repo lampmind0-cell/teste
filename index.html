@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz de Circuitos Elétricos</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e5f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Quiz de dez perguntas sobre circuitos elétricos: Lei de Ohm, resistências, leis de Kirchhoff e potência. Cada resposta mostra uma explicação e no fim aparece a pontuação.">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#14302b;--line:#9db5ae;--acc:#0b6e5f;--on:#fff;--ok:#d5f0d9;--no:#fadbd5}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1d1a;--card:#172a26;--ink:#e3efeb;--line:#3f5a53;--acc:#58c9b4;--on:#08201b;--ok:#1f4a2c;--no:#55261f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1d1a;--card:#172a26;--ink:#e3efeb;--line:#3f5a53;--acc:#58c9b4;--on:#08201b;--ok:#1f4a2c;--no:#55261f}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:2rem 1rem}
+h1,h2{line-height:1.25}
+svg{display:block;width:100%;color:var(--acc)}
+.top{display:flex;justify-content:space-between}
+progress{width:100%;accent-color:var(--acc)}
+button{display:block;width:100%;margin:.5rem 0;padding:.8rem 1rem;font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;cursor:pointer}
+button:disabled{cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--on);text-align:center;font-weight:700}
+button.ok{background:var(--ok);border-color:var(--acc)}
+button.no{background:var(--no)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [pergunta, opções, índice da certa, explicação]
+const Q=[
+["Qual é a corrente num resistor de 5 Ω ligado a 10 V?",["0,5 A","2 A","15 A","50 A"],1,"I = V/R = 10/5 = 2 A"],
+["Qual é a tensão num resistor de 20 Ω percorrido por 0,5 A?",["10 V","40 V","20,5 V","0,025 V"],0,"V = R·I = 20 × 0,5 = 10 V"],
+["Resistência equivalente de 4 Ω e 6 Ω em série?",["2,4 Ω","24 Ω","10 Ω","2 Ω"],2,"Em série somam-se: 4 + 6 = 10 Ω"],
+["Resistência equivalente de 6 Ω e 3 Ω em paralelo?",["9 Ω","2 Ω","18 Ω","4,5 Ω"],1,"(6 × 3)/(6 + 3) = 2 Ω"],
+["Num circuito em série, o que é igual em todos os componentes?",["Tensão","Potência","Resistência","Corrente"],3,"Há um só caminho para a corrente."],
+["Em componentes em paralelo, o que é igual?",["Tensão","Corrente","Potência","Resistência"],0,"Ligam-se aos mesmos dois nós."],
+["Segundo a lei das correntes de Kirchhoff, num nó:",["As tensões somam zero","A potência é nula","A corrente que entra é igual à que sai","A resistência é constante"],2,"Conservação da carga."],
+["Segundo a lei das tensões de Kirchhoff, numa malha fechada:",["As correntes são nulas","A soma algébrica das tensões é zero","As resistências são iguais","A potência é máxima"],1,"Conservação da energia."],
+["Potência de uma carga resistiva a 220 V que consome 2 A?",["110 W","222 W","880 W","440 W"],3,"P = V·I = 220 × 2 = 440 W"],
+["Potência num resistor de 10 Ω percorrido por 3 A?",["90 W","30 W","13 W","900 W"],0,"P = R·I² = 10 × 9 = 90 W"]];
+const app=document.getElementById("app");
+let n,pts,R,t;
+const mistura=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;app.append(e);return e}
+function go(text,fn){const b=el("button",text,"go");b.onclick=fn;return b}
+function inicio(){
+  app.innerHTML='<svg viewBox="0 0 300 70" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 35H80l8-15 14 30 14-30 14 30 14-30 14 30 8-15h50v-20m0 40V15m14 10v20m0-10h64"/></svg>';
+  el("h1","Quiz de Circuitos Elétricos");el("p",Q.length+" perguntas");
+  go("Começar",()=>{
+    n=0;pts=0;
+    R=mistura(Q).map(([p,ops,c,e])=>{const o=mistura(ops);return [p,o,o.indexOf(ops[c]),e]});
+    pergunta();
+  });
+}
+function pergunta(){
+  const [p,ops,certa,exp]=R[n];
+  app.innerHTML="";
+  const top=el("div","","top");
+  top.innerHTML=`<span>Pergunta ${n+1} de ${Q.length}</span><span>Pontos: <b>${pts}</b></span>`;
+  const pr=el("progress","");pr.max=Q.length;pr.value=n;
+  el("h2",p);
+  let s=30;
+  const tempo=el("p","Tempo: 30 s");
+  const responder=i=>{
+    clearInterval(t);
+    const b=bs[i];
+    bs.forEach(x=>x.disabled=true);
+    bs[certa].classList.add("ok");bs[certa].textContent+=" ✓";
+    if(i===certa){pts++;top.querySelector("b").textContent=pts}
+    else if(b){b.classList.add("no");b.textContent+=" ✗"}
+    el("p",(i===certa?"Certo. ":b?"Errado. ":"Tempo esgotado. ")+exp).setAttribute("role","status");
+    go(n+1<Q.length?"Próxima":"Ver resultado",()=>{++n<Q.length?pergunta():fim()});
+  };
+  const bs=ops.map((o,i)=>{const b=el("button",o);b.onclick=()=>responder(i);return b});
+  t=setInterval(()=>{tempo.textContent=`Tempo: ${--s} s`;if(!s)responder(-1)},1000);
+}
+function fim(){
+  app.innerHTML="";
+  el("h1",`Acertou ${pts} de ${Q.length}`);
+  el("p",pts>=8?"Muito bom domínio da matéria.":pts>=5?"Razoável. Reveja o que errou.":"Reveja a matéria e tente de novo.");
+  go("Recomeçar",inicio);
+}
+inicio();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
